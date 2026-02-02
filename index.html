@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Scan Me ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: rgba(255,0,100,0.4);
+    font-size: 20px;
+    animation: float 6s infinite ease-in;
+}
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    width: 420px;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    text-align: center;
+    z-index: 2;
+}
+
+h1 {
+    color: #e63946;
+}
+
+input {
+    padding: 10px;
+    width: 80%;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-top: 10px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #e63946;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #c1121f;
+}
+
+#letter {
+    display: none;
+    text-align: left;
+    margin-top: 15px;
+}
+
+.signature {
+    text-align: right;
+    font-style: italic;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- hearts -->
+<script>
+for (let i = 0; i < 25; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "♥";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDelay = Math.random() * 5 + "s";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+}
+</script>
+
+<div class="container" id="lock">
+    <h1>🔒 Scan to Unlock</h1>
+    <p><em>Scan me when you miss me 💗</em></p>
+    <input type="password" id="password" placeholder="Enter our secret">
+    <br>
+    <button onclick="unlock()">Unlock ❤️</button>
+</div>
+
+<div class="container" id="letter">
+    <h1>My Love ❤️</h1>
+
+    <p>
+        Hey Boyfriend,<br><br>
+        Mera banda, Mera pyaara bacha, Mera jaaneman.Thankyou mere zindagi mein aane ke liya. Tune mere zindagi ka definition badal diya.
+        Har roz mujhe itna pyaar karna . choti bachi ban jati hun tere samne . Bohot pyaar karti hu yaar tumse !
+  
+    </p>
+
+    <p>
+        Zindagi bohot easy lagthi hai tumhare sath . Aisa lagthe hai kuch bhi kar sakti hun tum sath ho tho. Tum star ho mere zindagi ka.
+        Destiny ho tum mere liye . Likha hua hai tumhara mera milna . 
+    </p>
+
+    <p>
+        Pata hai jab pheli baar mili thi paat gayi thi . Garden garden hua tha mera dil . Bhar bhar milne ka maan kiya tha.
+        Tu mujhe bohut pyaar se kisss karleta hai . Nasha jaisa lagtha hai mujhe . Tere sari baatein , Tere harkate sab , tere 
+        brown eyes sab mein marti hun mein. Bohot important hai tu mere liye . Mera Banda jo hai tu.Mujhe pyaar karna sikhado . Badal tho mujhe tough woman se pyaari bachi. I LOVE YOU 🫶💖. Muahhhhhh
+    </p>
+    <p><em>Press play… this song feels like us 💗</em></p>
+
+   <iframe style="border-radius:12px"
+    src="https://open.spotify.com/embed/track/7kvLAPEnEPlSbhZDlHFv0p"
+    width="100%" height="80"
+    frameborder="0"
+    allow="encrypted-media">
+   </iframe>
+
+
+    <div class="signature">
+        Forever yours,<br>
+        ❤️ Rasmalai
+    </div>
+</div>
+
+   
+<script>
+function unlock() {
+    const pass = document.getElementById("password").value;
+    if (pass === "24") {
+        document.getElementById("lock").style.display = "none";
+        document.getElementById("letter").style.display = "block";
+    } else {
+        alert("That’s not our secret 🤍");
+    }
+}
+</script>
+
+</body>
+</html>
+
